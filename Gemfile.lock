@@ -1,8 +1,8 @@
 PATH
   remote: .
   specs:
-    an_post_return (0.2.3)
-      activesupport (~> 7.0)
+    an_post_return (0.2.6)
+      activesupport (>= 7.0, < 9)
       base64 (~> 0.2.0)
       bcrypt_pbkdf (~> 1.0, >= 1.0.2)
       csv (~> 3.2)
