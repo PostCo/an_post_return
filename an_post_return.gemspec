@@ -28,7 +28,7 @@ Gem::Specification.new do |spec|
     IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|
       ls
         .readlines("\x0", chomp: true)
-        .reject { |f| (f == gemspec) || f.start_with?(*%w[bin/ test/ spec/ features/ .git appveyor Gemfile]) }
+        .reject { |f| (f == gemspec) || f.start_with?(*%w[bin/ test/ spec/ features/ scripts/ .git appveyor Gemfile]) }
     end
   spec.bindir = "exe"
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
@@ -45,7 +45,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "json", "~> 2.6"
   spec.add_dependency "csv", "~> 3.2"
   spec.add_dependency "base64", "~> 0.2.0"
-  spec.add_dependency "activesupport", "~> 7.0"
+  spec.add_dependency "activesupport", ">= 7.0", "< 9"
 
   # Development dependencies
   spec.add_development_dependency "rake", "~> 13.0"
